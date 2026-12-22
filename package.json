@@ -1,0 +1,14 @@
+{
+  "name": "glass-landing-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Claude skill, prompt pack and component kit for building landing pages with Liquid Glass UI and scroll-driven motion.",
+  "license": "MIT",
+  "workspaces": ["examples/demo"],
+  "scripts": {
+    "analyze": "node tools/analyze.mjs",
+    "install-kit": "node tools/install.mjs",
+    "demo": "npm run dev -w glass-landing-kit-demo",
+    "demo:build": "npm run build -w glass-landing-kit-demo"
+  }
+}

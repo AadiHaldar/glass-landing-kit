@@ -1,0 +1,30 @@
+/* Liquid Glass needs these only with Tailwind CSS v3. The kit is written for Tailwind v4 class names; v3 does not know
+   them, so they are written out here. With Tailwind v4 do not import this file. Import it once, after Tailwind. */
+/* ─── Liquid Glass: Tailwind 4 class names the kit uses, written out for Tailwind 3 ─── */
+.backdrop-blur-\(--glass-accordion-blur\) { backdrop-filter: blur(var(--glass-accordion-blur)); }
+.backdrop-blur-\(--glass-card-blur\) { backdrop-filter: blur(var(--glass-card-blur)); }
+.backdrop-blur-\(--glass-toast-blur\) { backdrop-filter: blur(var(--glass-toast-blur)); }
+.h-\(--toast-front-height\) { height: var(--toast-front-height); }
+.data-\[front\]\:h-\(--toast-height\)[data-front] { height: var(--toast-height); }
+.group\/toast:not([data-front]) .group-\[\:not\(\[data-front\]\)\]\/toast\:opacity-\(--glass-toast-open\) { opacity: var(--glass-toast-open); }
+.origin-\(--transform-origin\) { transform-origin: var(--transform-origin); }
+.data-pressed\:opacity-0[data-pressed] { opacity: 0; }
+[data-disabled] .in-data-disabled\:cursor-default { cursor: default; }
+[data-disabled] .in-data-disabled\:opacity-50 { opacity: 0.5; }
+[data-dragging] .in-data-dragging\:cursor-grabbing { cursor: grabbing; }
+[data-reel-intro] .in-data-reel-intro\:opacity-0 { opacity: 0; }
+.\[\&_svg\]\:size-5\! svg { width: 1.25rem !important; height: 1.25rem !important; }
+.size-9\! { width: 2.25rem !important; height: 2.25rem !important; }
+.gap-0\! { gap: 0 !important; }
+.px-0\! { padding-inline: 0 !important; }
+.px-2\.5\! { padding-inline: 0.625rem !important; }
+.px-3\.5\! { padding-inline: 0.875rem !important; }
+.outline-none\! { outline: 2px solid transparent !important; }
+.overflow-visible\! { overflow: visible !important; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce\:blur-none\! { filter: none !important; }
+  .motion-reduce\:scale-100\! { scale: 1 !important; }
+}
+
+/* a row that scrolls sideways without showing a bar */
+[data-glass-popup] [role="option"] { white-space: nowrap; }

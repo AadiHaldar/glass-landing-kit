@@ -1,0 +1,28 @@
+/* Neutral starting tokens used by kit/motion/motion.css. Replace the values with the project's own palette: Step 0 of
+   the skill reads the project's colours and rewrites this block. Every effect reads only these variables. */
+:root {
+  --gl-accent: #8a2be2;
+  --gl-accent-2: #3f6fe0;
+  --gl-ink: #14101f;
+  --gl-muted: #6b6479;
+  --gl-paper: #f7f8fc;
+  --gl-sheet: #ffffff;
+  --gl-rule: #e4e1ee;
+  --gl-hi: rgb(255 255 255 / 0.6);
+  --gl-stage: #050308;          /* the dark stage behind AuroraBackground */
+  --gl-stage-ink: #f3effa;
+  --gl-pour-1: #b86bf0;          /* PourScroll liquid, top to bottom */
+  --gl-pour-2: #4a0a6b;
+  --gl-pour-ink: #ffffff;
+  --gl-gutter: clamp(20px, 5vw, 64px);
+  --gl-nav-h: 72px;
+}
+html.dark {
+  --gl-ink: #f3effa;
+  --gl-muted: #a29bb0;
+  --gl-paper: #0f0b16;
+  --gl-sheet: #1a1425;
+  --gl-rule: #2f2840;
+  --gl-hi: rgb(255 255 255 / 0.07);
+  --gl-accent: #c261ea;
+}
