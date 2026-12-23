@@ -9,6 +9,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { brandColours, guessDomain } from './brand.mjs';
 
 const args = process.argv.slice(2);
 const root = path.resolve(args.find((a) => !a.startsWith('--')) ?? '.');
@@ -115,6 +116,7 @@ const report = {
   root, framework, router, srcDir: srcDir || '.', react: ver('react'), tailwind,
   alias, globalCss: globalCss ? rel(globalCss) : null, fonts: fontList, cssVariables: vars.slice(0, 20), topColours: topHex,
   componentFolders: compDirs, componentCount: comps.length, libs, pages, logos, assetCount: assets.length, kitInstalled, needs,
+  brand: brandColours(root), domain: guessDomain(root),
 };
 
 if (asJson) { console.log(JSON.stringify(report, null, 2)); process.exit(0); }
@@ -137,5 +139,7 @@ line('Other UI libraries', libs.ui);
 line('Pages', pages);
 line('Logos / brand assets', logos.length ? logos : assets.slice(0, 6));
 line('Kit already installed', kitInstalled);
+line('Brand tokens the installer will use', Object.entries(report.brand).map(([k, v]) => `${k} = ${v.value} (from ${v.from})`));
+line('Domain guess', report.domain ? `${report.domain} (components in domains/${report.domain}; confirm with the user)` : 'unclear: ask the user');
 console.log(`\n## The kit still needs\n`);
 console.log(needs.length ? needs.map((n) => `- ${n}`).join('\n') : '- Nothing: the project is ready for the kit.');

@@ -15,15 +15,16 @@ You build landing pages in an existing project. Three rules are not optional.
 
 0. **Analyse** (rule 1). Stop and tell the user if React is below 19, there is no Tailwind, or there is no `@/*` alias; the install notes say how to fix each.
 1. **Brand.** Rewrite `styles/tokens.css` values (`--gl-accent`, `--gl-ink`, `--gl-paper`, ...) from the project's palette. Never invent a palette when the project has one. Reuse its fonts.
-2. **Install.** `node tools/install.mjs <project>`, then do the wiring it prints (CSS imports, `JS_FLAG` in `<head>`, alias). Run the project's build once to prove it still builds before adding the page.
-3. **Plan the page** from the real content: what the thing is, who it is for, what it does, proof, one action. Pick sections from `references/sections.md`. Write the copy in plain words; no filler, no invented numbers or customers.
+2. **Install.** `node tools/install.mjs <project>`. It copies the kit, carries the brand colours into `styles/brand.css`, adds the CSS imports and `JS_FLAG`; do whatever it lists as "still to do by hand" and check its edits. Run the project's build once to prove it still builds before adding the page.
+3. **Plan the page** from the real content: what the thing is, who it is for, what it does, proof, one action. Pick sections from `references/sections.md` and ready-made components from `references/domains.md`. Write the copy in plain words; no filler, no invented numbers or customers.
 4. **Build.** Glass components from `references/glass.md`; effects from `references/effects.md`. One effect per section at most; the page should have a rhythm (a loud moment, then quiet).
-5. **Verify** (`references/checklist.md`): type-check, production build, screenshots at 1440 and 390 wide at several scroll positions, no horizontal overflow, console clean, reduced motion tested, keyboard reachable.
+5. **Verify** (`references/checklist.md`): run `node tools/check.mjs <url>` and look at its screenshots; type-check, production build, screenshots at 1440 and 390 wide at several scroll positions, no horizontal overflow, console clean, reduced motion tested, keyboard reachable.
 6. **Report** what you built, what you could not test (real phone speed, other browsers), and anything you assumed.
 
 ## Files
 
 - `references/effects.md`: every moving effect, what it is for, props, and how to write a new one.
+- `references/domains.md`: shared sections and the components for each kind of business.
 - `references/glass.md`: every glass component, when to use it, sizes, and the rules that keep it looking right.
 - `references/sections.md`: section recipes (hero, proof, how it works, features, pricing, FAQ, form, footer).
 - `references/checklist.md`: what to verify before saying it is done.

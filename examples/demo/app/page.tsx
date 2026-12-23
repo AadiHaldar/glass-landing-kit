@@ -12,7 +12,7 @@ import { useThemeStore } from '@/components/glass-kit/theme/themeStore';
 import { turnTheme } from '@/components/glass-kit/theme/turnTheme';
 import {
   AuroraBackground, CountUp, ExplodeScroll, GlassNavBar, Marquee, MagneticArea, PondRipple, PourScroll, Reveal,
-  ScrambleText, ScrollProgress, ScrollWords, SpotlightCard, WordWheel,
+  ScrambleText, ScrollProgress, ScrollWords, SpotlightCard, WordWheel, DotGlobe, LiquidImage, TiltReveal,
 } from '@/components/glass-kit/motion';
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -135,6 +135,17 @@ export default function Demo() {
             </>
           )}
         </div>
+      </section>
+
+      {/* depth: 3D and shader effects */}
+      <section className="gl-container" style={{ padding: '40px 0 120px' }}>
+        <h2 className="demo-h2" style={{ marginBottom: 32 }}>Depth.</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 32, alignItems: 'center' }}>
+          <DotGlobe />
+          <LiquidImage src="/sample.png" alt="Abstract violet waves over a white grid" />
+        </div>
+        <TiltReveal><img src="/sample.png" alt="The same pattern as a wide panel that stands up as you scroll" style={{ width: '100%', height: 420, objectFit: 'cover', borderRadius: 24, marginTop: 40 }} /></TiltReveal>
+        <p style={{ marginTop: 40, textAlign: 'center' }}><GlassButton asChild><a href="/domains">See the components by domain</a></GlassButton></p>
       </section>
 
       {/* 4. marquee + pond hero + pour */}

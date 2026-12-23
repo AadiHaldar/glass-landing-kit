@@ -18,6 +18,9 @@ All live in `kit/motion` (installed to `components/glass-kit/motion`) and are st
 | `Marquee` | A drifting row of logos or quotes | Pauses on hover; duplicate set is `aria-hidden`. |
 | `ScrambleText` | A word that settles out of random letters | Real text is always in `aria-label`. |
 | `ScrollProgress` | A thin reading-progress bar | Fixed at the top. |
+| `TiltReveal` | A screenshot or panel that stands up out of 3D as it scrolls in | CSS 3D. |
+| `DotGlobe` | A turning 3D sphere of dots (reach, network) | Canvas; decorative, say the meaning in text. |
+| `LiquidImage` | A picture that ripples under the pointer | WebGL over a real `<img>`; same-origin images. |
 
 ## Rhythm
 

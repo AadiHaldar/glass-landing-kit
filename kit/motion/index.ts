@@ -11,3 +11,5 @@ export { PondRipple, isSlow } from './PondRipple';
 export type { PondColors } from './PondRipple';
 export { PourScroll } from './PourScroll';
 export { MagneticArea, SpotlightCard, Marquee, ScrambleText, ScrollProgress } from './extras';
+export { TiltReveal, DotGlobe } from './depth';
+export { LiquidImage } from './LiquidImage';
