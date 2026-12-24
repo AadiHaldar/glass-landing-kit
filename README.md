@@ -33,6 +33,8 @@ To make Claude always follow it, copy `skills/landing-builder` into `~/.claude/s
 npm run demo        # http://localhost:3010: every component and effect on one page
 ```
 
+`http://localhost:3010/restaurant` is a finished restaurant page with its own fonts, colours and photography (the business is made up; the photos were generated with Canva AI).
+
 ## What is in here
 
 | Path | What |
