@@ -1,4 +1,5 @@
 @import "../../../kit/styles/tokens.css";
+@import "../../../kit/styles/design.css";
 @import "../../../kit/styles/tailwind3-glass-shim.css";
 @import "../../../kit/motion/motion.css";
 @import "../../../kit/sections/sections.css";

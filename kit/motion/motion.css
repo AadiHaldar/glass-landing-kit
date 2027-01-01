@@ -119,3 +119,36 @@ html.dark .gl-nav__glass[data-glass] { background: rgb(26 20 37 / 0.78); }
 .gl-globe:active { cursor: grabbing; }
 .gl-liquid { position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 4 / 3; }
 .gl-liquid img, .gl-liquid__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── ShaderHero ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+.gl-shader { position: relative; overflow: hidden; }
+.gl-shader img, .gl-shader__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.gl-shader__canvas { opacity: 0; transition: opacity 0.8s ease; }
+.gl-shader__canvas.is-in { opacity: 1; }
+
+/* ── Micro-interactions ───────────────────────────────────────────────────────────────────────────────────────────── */
+/* .gl-press on any control, .gl-underline on a text link, .gl-zoom around a picture, .gl-rows-in on a list */
+.gl-press { transition: scale 0.18s cubic-bezier(0.3, 1.6, 0.5, 1), translate 0.25s ease; }
+.gl-press:hover { translate: 0 -2px; }
+.gl-press:active { scale: 0.96; translate: 0 0; }
+.gl-underline { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; padding-bottom: 3px; transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.gl-underline:hover, .gl-underline:focus-visible { background-size: 100% 1px; }
+.gl-zoom { overflow: hidden; }
+.gl-zoom img { transition: scale 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.gl-zoom:hover img { scale: 1.04; }
+.gl-rows-in li { animation: gl-row 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.gl-rows-in li:nth-child(2) { animation-delay: 70ms; }
+.gl-rows-in li:nth-child(3) { animation-delay: 140ms; }
+.gl-rows-in li:nth-child(4) { animation-delay: 210ms; }
+.gl-rows-in li:nth-child(n + 5) { animation-delay: 280ms; }
+@keyframes gl-row { from { opacity: 0; translate: 0 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .gl-press, .gl-underline, .gl-zoom img { transition: none; }
+  .gl-press:hover, .gl-press:active, .gl-zoom:hover img { translate: none; scale: none; }
+  .gl-rows-in li { animation: none; }
+}
+
+/* ── Stagger onLoad ───────────────────────────────────────────────────────────────────────────────────────────────── */
+.gl-rise { animation: gl-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes gl-rise { from { opacity: 0; translate: 0 24px; } }
+@media (prefers-reduced-motion: reduce) { .gl-rise { animation: none; } }

@@ -21,6 +21,9 @@ All live in `kit/motion` (installed to `components/glass-kit/motion`) and are st
 | `TiltReveal` | A screenshot or panel that stands up out of 3D as it scrolls in | CSS 3D. |
 | `DotGlobe` | A turning 3D sphere of dots (reach, network) | Canvas; decorative, say the meaning in text. |
 | `LiquidImage` | A picture that ripples under the pointer | WebGL over a real `<img>`; same-origin images. |
+| `ShaderHero` | A photo hero with heat haze, embers and a light that follows the pointer | WebGL over a real `<img>`; same-origin; still under reduced motion. Tune `heat`, `embers`, `tint`. |
+| `Stagger` | Headline, text and buttons arriving one after another | Wraps each child in `Reveal` with a rising delay. Pass `onLoad` for anything on the first screen. |
+| `.gl-press`, `.gl-underline`, `.gl-zoom`, `.gl-rows-in` | Micro-interactions on buttons, links, pictures, lists | CSS classes, no script. |
 
 ## Rhythm
 

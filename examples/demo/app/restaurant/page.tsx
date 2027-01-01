@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { GlassButton } from '@/components/glass-kit/glass/glass-button';
-import { GlassNavBar, Reveal } from '@/components/glass-kit/motion';
+import { GlassNavBar, Reveal, ScrollProgress, ShaderHero, Stagger } from '@/components/glass-kit/motion';
 import { MenuTabs } from '@/components/glass-kit/domains/restaurant';
 import { GlassForm } from '@/components/glass-kit/sections/forms';
 
@@ -67,6 +67,16 @@ const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavio
 
 export default function Restaurant() {
   // the glass controls (and their pop-ups, which render on <body>) read the dark theme from <html>
+  const hero = useRef<HTMLElement | null>(null);
+  const still = !!useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
+  // scroll-linked: the headline drifts up and fades as the hero leaves
+  const lift = useTransform(scrollYProgress, (p) => (still ? 0 : -p * 140));
+  const fade = useTransform(scrollYProgress, (p) => (still ? 1 : Math.max(0, 1 - p * 1.5)));
+  // one primary button on screen at a time: the nav's appears once the hero's has gone
+  const [past, setPast] = useState(false);
+  useMotionValueEvent(scrollYProgress, 'change', (p) => setPast(p > 0.5));
+
   useEffect(() => {
     document.documentElement.classList.add('dark', 'r-root');
     return () => document.documentElement.classList.remove('dark', 'r-root');
@@ -74,40 +84,47 @@ export default function Restaurant() {
 
   return (
     <>
+      <ScrollProgress />
       <nav className="gl-nav r-nav" aria-label="Main">
         <GlassNavBar />
         <a href="#top" className="r-brand">Cinder &amp; Salt</a>
-        <a href="#menu" className="r-nav__link">Menu</a>
-        <a href="#visit" className="r-nav__link">Visit</a>
-        <GlassButton size="sm" material="tinted" className="r-ember" onClick={() => go('book')}>Book a table</GlassButton>
+        <a href="#menu" className="r-nav__link gl-underline">Menu</a>
+        <a href="#visit" className="r-nav__link gl-underline">Visit</a>
+        <span className={`r-nav__cta${past ? ' is-on' : ''}`}>
+          <GlassButton size="sm" material="tinted" className="r-ember gl-press" onClick={() => go('book')}>Book a table</GlassButton>
+        </span>
       </nav>
 
       <main id="top">
-        <header className="r-hero">
-          <img src="/restaurant/hero.jpg" alt="Burrata flatbread with roasted tomatoes in a cast-iron pan" />
-          <div className="r-hero__copy">
-            <p className="r-kicker">A wood-fire kitchen · Open from six</p>
-            <h1>Cooked over fire,<br /><em>eaten slowly.</em></h1>
-            <p>Twenty-eight seats, one oak-burning oven and a menu that changes when the market does.</p>
-            <div className="r-hero__actions">
-              <GlassButton size="lg" material="tinted" className="r-ember" onClick={() => go('book')}>Book a table</GlassButton>
-              <GlassButton size="lg" material="clear" onClick={() => go('menu')}>See the menu</GlassButton>
-            </div>
-          </div>
+        <header ref={hero} className="r-hero">
+          <ShaderHero className="r-hero__art" src="/restaurant/hero.jpg" alt="Burrata flatbread with roasted tomatoes in a cast-iron pan" position={[0.72, 0.5]} narrowPosition={[0.74, 0]} />
+          <motion.div className="r-hero__grid gl-cols" style={{ y: lift, opacity: fade }}>
+            <Stagger onLoad className="r-hero__copy">
+              <p className="r-kicker">A wood-fire kitchen · Open from six</p>
+              <h1>Cooked over fire,<br /><em>eaten slowly.</em></h1>
+              <p>Twenty-eight seats, one oak-burning oven and a menu that changes when the market does.</p>
+              <div className="r-hero__actions">
+                <GlassButton size="lg" material="tinted" className="r-ember gl-press" onClick={() => go('book')}>Book a table</GlassButton>
+                <GlassButton size="lg" material="clear" className="gl-press" onClick={() => go('menu')}>See the menu</GlassButton>
+              </div>
+            </Stagger>
+          </motion.div>
         </header>
 
         <Apart />
 
-        <section id="menu" className="r-menu">
-          <Reveal><img className="r-menu__photo" src="/restaurant/stack.jpg" alt="Basil, burrata, tomatoes and flatbread floating apart" loading="lazy" /></Reveal>
-          <MenuTabs courses={COURSES} title="Tonight's menu" lead="Ask about allergies; the kitchen is small and happy to adapt." currency="GBP" />
+        <section id="menu" className="r-menu gl-cols">
+          <Reveal className="r-menu__art gl-zoom"><img className="r-menu__photo" src="/restaurant/stack.jpg" alt="Basil, burrata, tomatoes and flatbread floating apart" loading="lazy" /></Reveal>
+          <div className="r-menu__list gl-rows-in">
+            <MenuTabs courses={COURSES} title="Tonight's menu" lead="Ask about allergies; the kitchen is small and happy to adapt." currency="GBP" />
+          </div>
         </section>
 
-        <section id="book" className="r-book">
-          <div className="r-book__copy">
+        <section id="book" className="r-book gl-cols">
+          <Stagger className="r-book__copy">
             <h2 className="r-h2">Pull up <em>a chair</em></h2>
             <p>We hold half the room for walk-ins. For the other half, tell us when.</p>
-          </div>
+          </Stagger>
           <div className="r-panel">
             <GlassForm
               submitLabel="Reserve"

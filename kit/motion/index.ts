@@ -13,3 +13,5 @@ export { PourScroll } from './PourScroll';
 export { MagneticArea, SpotlightCard, Marquee, ScrambleText, ScrollProgress } from './extras';
 export { TiltReveal, DotGlobe } from './depth';
 export { LiquidImage } from './LiquidImage';
+export { ShaderHero } from './ShaderHero';
+export { Stagger } from './Stagger';

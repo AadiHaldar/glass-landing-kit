@@ -11,6 +11,21 @@ You build landing pages in an existing project. Three rules are not optional.
 2. **Install the glass kit; never re-implement it.** Every button, tab, switch, input, select, dialog, menu, accordion and card on the page is a glass component from `kit/glass`. Run `node tools/install.mjs <project>`. If the project already has a glass kit, reuse it. Do not edit the files in `glass/`.
 3. **Use the moving effects, and add your own.** The page uses the effects in `references/effects.md` where they fit the content, and at least one new motion idea the kit does not have yet (put new ones in `components/glass-kit/motion/` using the same rules, see `references/effects.md`, "Writing a new effect").
 
+## Eight things every page has
+
+Do all of these, and say in the report how each was done.
+
+1. **Visual hierarchy.** One headline, one primary button on screen at a time; everything else is visibly quieter.
+2. **12-column grid.** Lay sections out with `.gl-cols` and `--col` (`styles/design.css`), not one-off column widths.
+3. **Type scale.** Sizes come from `--gl-step--1` to `--gl-step-5`. No other font sizes for headings and body.
+4. **One accent colour.** Set `--gl-accent`; use `--gl-accent-text` and `--gl-accent-fill` for its shades. No second hue.
+5. **WebGL hero.** `ShaderHero` over a real photo, or `AuroraBackground` / `PondRipple` when there is none. One per page.
+6. **Staggered reveal.** `Stagger onLoad` for the hero copy, `Stagger` for section openers, `.gl-rows-in` for lists.
+7. **Scroll-linked motion.** At least one thing whose position follows the scroll (`useScroll`, `ExplodeScroll`, `ScrollWords`), plus `ScrollProgress`.
+8. **Micro-interactions.** `.gl-press` on buttons, `.gl-underline` on links, `.gl-zoom` on pictures, a hover state on rows.
+
+`examples/demo/app/restaurant` shows all eight together.
+
 ## Steps
 
 0. **Analyse** (rule 1). Stop and tell the user if React is below 19, there is no Tailwind, or there is no `@/*` alias; the install notes say how to fix each.

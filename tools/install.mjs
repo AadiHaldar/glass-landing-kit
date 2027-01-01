@@ -64,18 +64,18 @@ if (!flag('no-wire')) {
 
   const css = walk(target).filter((p) => /(^|[\\/])(globals?|index|app|main|styles?)\.css$/.test(p))
     .find((p) => /@tailwind|@import\s+["']tailwindcss/.test(fs.readFileSync(p, 'utf8')));
-  if (!css) todo.push('No global stylesheet with Tailwind found: import styles/tokens.css, styles/brand.css, motion/motion.css and sections/sections.css from the root layout.');
+  if (!css) todo.push('No global stylesheet with Tailwind found: import styles/tokens.css, styles/brand.css, styles/design.css, motion/motion.css and sections/sections.css from the root layout.');
   else {
     const text = fs.readFileSync(css, 'utf8');
     if (text.includes('glass-kit/')) {
-      const missing = ['brand.css', 'sections.css'].filter((f) => !text.includes(f));
+      const missing = ['brand.css', 'design.css', 'sections.css'].filter((f) => !text.includes(f));
       if (missing.length) todo.push(`${show(css)} has an older kit setup: add imports for ${missing.join(' and ')} next to the others.`);
       else done.push(`${show(css)}: already imports the kit`);
     }
     else {
       let rel = path.relative(path.dirname(css), dest).split(path.sep).join('/');
       if (!rel.startsWith('.')) rel = `./${rel}`;
-      const files = ['styles/tokens.css', 'styles/brand.css', 'motion/motion.css', 'sections/sections.css', ...(tw3 ? ['styles/tailwind3-glass-shim.css'] : [])];
+      const files = ['styles/tokens.css', 'styles/brand.css', 'styles/design.css', 'motion/motion.css', 'sections/sections.css', ...(tw3 ? ['styles/tailwind3-glass-shim.css'] : [])];
       const imports = files.map((f) => `@import "${rel}/${f}";`).join('\n');
       // @import must come before other rules; Tailwind 4's own import stays first
       const v4 = text.match(/@import\s+["']tailwindcss["'][^;]*;/);

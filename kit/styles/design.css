@@ -1,0 +1,26 @@
+/* Layout and type foundations: a 12-column grid, a type scale and one accent. Import after tokens.css and brand.css. */
+:root {
+  /* type scale: body size times 1.25 per step, the larger steps shrinking on narrow screens */
+  --gl-step--1: 0.8rem;
+  --gl-step-0: 1rem;
+  --gl-step-1: 1.25rem;
+  --gl-step-2: 1.5625rem;
+  --gl-step-3: clamp(1.75rem, 1.4rem + 1.5vw, 2.441rem);
+  --gl-step-4: clamp(2.2rem, 1.4rem + 3.4vw, 3.815rem);
+  --gl-step-5: clamp(2.6rem, 0.8rem + 6.4vw, 5.96rem);
+  --gl-col-gap: clamp(12px, 2vw, 28px);
+}
+
+/* One accent: set --gl-accent only. The two shades below are mixed from it, never picked by hand.
+   Also declared on themed elements, because a custom property is mixed where it is declared. */
+:root, [data-gl-theme], html[class] {
+  --gl-accent-text: color-mix(in oklab, var(--gl-accent) 72%, var(--gl-ink));   /* accent-coloured words */
+  --gl-accent-fill: color-mix(in oklab, var(--gl-accent) 88%, #000);            /* filled buttons, white label */
+}
+
+/* 12 columns from 861px up; one column below. A child sets --col, e.g. style={{ '--col': '2 / 8' }} or in CSS. */
+.gl-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gl-col-gap); padding-inline: var(--gl-gutter); }
+@media (min-width: 861px) {
+  .gl-cols { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .gl-cols > * { grid-column: var(--col, 1 / -1); }
+}
